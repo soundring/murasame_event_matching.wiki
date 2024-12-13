@@ -1,6 +1,8 @@
 
 ### ER 図
 
+Userテーブルはdeviseが作るものを除く
+
 ```mermaid
 erDiagram
     User ||--o{ EventGroup : "creates"
@@ -17,8 +19,6 @@ erDiagram
     User {
         int id PK "ユーザーID"
         string name "ユーザー名"
-        string email "メールアドレス"
-        string password_hash "パスワードハッシュ"
         string profile_picture_url "プロフィール画像URL"
     }
     
