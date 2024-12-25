@@ -12,6 +12,8 @@ erDiagram
     User ||--o{ EventRole : "has"
     Role ||--o{ EventRole : "assigned_to"
     EventGroup ||--o{ Event : "organizes"
+    User ||--o{ EventGroupAdmin : "is_admin_of"
+    EventGroup ||--o{ EventGroupAdmin : "has"
     Event ||--o{ Comment : "has"
     Event ||--o{ Participation : "has"
     Event ||--o{ Favorite : "has"
@@ -60,6 +62,11 @@ erDiagram
         int user_id "作成者のユーザーID (外部キー)"
         string description "グループの説明"
         string group_picture_url "グループ画像URL(後回し)"
+    }
+
+    EventGroupAdmin {
+        int event_group_id "イベントグループID (外部キー)"
+        int user_id "ユーザーID (外部キー)"
     }
 
     Comment {
