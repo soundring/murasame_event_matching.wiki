@@ -39,23 +39,21 @@ erDiagram
 
     Event {
         int id PK "イベントID"
-        string title "タイトル"
-        string subtitle "サブタイトル(後回し)"
-        string description "説明"
-        string event_picture_url "イベント画像URL(後回し)"
-        date event_start_date "イベント開始日"
-        time event_start_time "イベント開始時間"
-        date event_end_date "イベント終了日"
-        time event_end_time "イベント終了時間"
-        date recruitment_start_date "募集開始日"
-        time recruitment_start_time "募集開始時間"
-        date recruitment_closed_date "募集終了日"
-        time recruitment_closed_time "募集終了時間"
-        string location "場所"
+        int event_group_admin_id "作成者ID（外部キー）"
         int event_group_id "イベントグループID (外部キー)"
+        string title "タイトル"
+        string subtitle "サブタイトル"
+        string description "説明"
+        string image_url "イベント画像URL"
+        datetime event_start_at  "イベント開始日時"
+        datetime event_end_at    "イベント終了日時"
+        datetime recruitment_start_at    "募集開始日時"
+        datetime recruitment_closed_at
+        string location "場所"
         int max_participants "定員"
-        int status "開催状況"
+        int status "公開状況"
     }
+
     
     EventGroup {
         int id "グループID"
