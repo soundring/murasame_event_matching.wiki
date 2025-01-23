@@ -40,8 +40,8 @@ erDiagram
 
     Event {
         int id PK "イベントID"
-        int user_id "作成者ID（外部キー）"
-        int event_group_id "イベントグループID (オプショナル・外部キー)"
+        int hostable_id "作成者ID(ポリモーフィック)"
+        int hostable_type "作成者のタイプ(ポリモーフィック)"
         string title "タイトル"
         string subtitle "サブタイトル"
         string description "説明"
