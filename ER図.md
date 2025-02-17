@@ -77,7 +77,6 @@ erDiagram
         int id PK "補欠リストID"
         int user_id FK "ユーザーID (外部キー)"
         int event_id FK "イベントID (外部キー)"
-        int position "補欠順位"
         datetime created_at "補欠登録日時"
     }
 
