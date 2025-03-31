@@ -42,6 +42,24 @@ Rails に対して自分は中級者だと名乗れる自信を獲得するた�
 - **参加者側機能**  
   参加者は、イベントの一覧を確認し、各イベントの詳細情報を見ることができる。
 
+#### イベント作成・更新時の時間周りのバリデーション
+```mermaid
+graph LR
+    subgraph "イベント日時の制約関係"
+        NOW[現在時刻]
+        RS[募集開始日時 recruitment_start_at]
+        ES[イベント開始日時 event_start_at]
+        RC[募集終了日時 recruitment_closed_at]
+        EE[イベント終了日時 event_end_at]
+
+        NOW -->|以降であること| RS
+        NOW -->|以降であること| ES
+        RS -->|以降であること| ES
+        RS -->|より後であること| RC
+        ES -->|より後であること| EE
+    end
+```
+
 ---
 
 ### 4. イベント参加
